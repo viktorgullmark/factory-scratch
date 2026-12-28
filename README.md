@@ -36,3 +36,11 @@ The service listens on port 8080.
 ```sh
 dotnet test
 ```
+
+## Errors
+
+`GET /price` returns 400 when the age is
+
+- missing or empty
+- not a whole number
+- below 0 or above 120
