@@ -26,7 +26,7 @@ public static class PriceList
         {
             price = ChildPrice;
         }
-        else if (age > 65)
+        else if (age >= 65)
         {
             price = SeniorPrice;
         }
