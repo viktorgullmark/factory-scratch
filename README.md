@@ -44,3 +44,11 @@ dotnet test
 - missing or empty
 - not a whole number
 - below 0 or above 120
+
+For example, each of these returns 400:
+
+```text
+GET /price
+GET /price?age=old
+GET /price?age=121
+```
