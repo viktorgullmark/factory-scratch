@@ -1,6 +1,6 @@
 # Museum Entry
 
-A small HTTP service that tells a museum's ticket desk what a visitor pays.
+A small HTTP service that tells a museum's ticket desk what a visitor pays
 
 ## API
 
