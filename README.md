@@ -1,2 +1,38 @@
-# factory-scratch
-Scratch repo for trying the software factory's merge in GitHub
+# Museum Entry
+
+A small HTTP service that tells a museum's ticket desk what a visitor pays.
+
+## API
+
+`GET /price?age=40` returns
+
+```json
+{ "price": 150, "currency": "SEK" }
+```
+
+`GET /health` returns 200 when the service is up.
+
+## Prices
+
+| Visitor | Age | Price |
+|---|---|---|
+| Child | under 18 | 80 |
+| Adult | 18 to 64 | 150 |
+| Senior | 65 and over | 100 |
+
+- Ages from 0 to 120 are accepted, as whole years
+- Prices are exact decimals and are never rounded
+
+## Run
+
+```sh
+dotnet run --project src/MuseumEntry
+```
+
+The service listens on port 8080.
+
+## Test
+
+```sh
+dotnet test
+```

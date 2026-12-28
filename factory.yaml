@@ -1,0 +1,17 @@
+version: 1
+image: mcr.microsoft.com/dotnet/sdk:11.0@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01
+dependencyFiles: ["**/*.csproj", "**/packages.lock.json", "Directory.Build.props", "Directory.Packages.props", "global.json"]
+commands:
+  restore: dotnet restore
+  build: dotnet build --no-restore -warnaserror
+  test: dotnet test --no-build
+  run: dotnet run --no-build --project src/MuseumEntry
+run:
+  port: 8080
+  health: /health
+paths:
+  allowed: ["src/**/*.cs", "README.md", "docs/**"]
+  addOnly: ["tests/**/*.cs"]
+  docs: ["README.md", "docs/**"]
+limits:
+  changedLines: 400
