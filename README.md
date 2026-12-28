@@ -1,6 +1,6 @@
 # Museum Entry
 
-A small HTTP service that tells a museum's ticket desk what a visitor pays.
+A small HTTP service that tells a museum's ticket desk what a visitor pays
 
 ## API
 
@@ -35,4 +35,20 @@ The service listens on port 8080.
 
 ```sh
 dotnet test
+```
+
+## Errors
+
+`GET /price` returns 400 when the age is
+
+- missing or empty
+- not a whole number
+- below 0 or above 120
+
+For example, each of these returns 400:
+
+```text
+GET /price
+GET /price?age=old
+GET /price?age=121
 ```
